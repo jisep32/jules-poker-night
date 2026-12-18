@@ -175,6 +175,14 @@ function jpnRenderResults(data) {
   jpnReplaceEmpty("#resultsPlaceholder",container);
 }
 
+function jpnStartingChips(eventNumber) {
+  return String(eventNumber||"").toLowerCase()==="championship"
+    ? "10,000"
+    : /^event\s*#?\s*[1-8]$/i.test(String(eventNumber||"").trim())
+      ? "5,000"
+      : "—";
+}
+
 function jpnRenderSchedule(data) {
   const container=document.getElementById("scheduleTable");
   if(!container) return;
@@ -193,10 +201,11 @@ function jpnRenderSchedule(data) {
   }
 
   const table=jpnTable(
-    ["Event","Date","Registration","Details"],
+    ["Event","Date","Starting Chips","Registration","Details"],
     events.map(e=>[
       e.eventNumber,
       jpnDate(e.date),
+      jpnStartingChips(e.eventNumber),
       e.status || "Not set",
       e.registrationMessage || "Details to be announced"
     ])
@@ -311,13 +320,33 @@ function jpnRenderHome(data) {
   const eventCard=document.querySelector(".upcoming-section .event-card");
   if(!eventCard || !active) return;
 
+  const isChampionship =
+    String(active.eventNumber||"").toLowerCase()==="championship";
+
   const dateNode=eventCard.querySelector(".event-date");
   if(dateNode) dateNode.textContent=jpnDate(active.date).toUpperCase();
 
   const topline=eventCard.querySelector(".event-topline");
   if(topline) {
     const label=topline.childNodes;
-    if(label.length>1) label[1].textContent=" "+active.eventNumber.toUpperCase()+" ";
+    if(label.length>1) {
+      label[1].textContent=isChampionship
+        ? " CHAMPIONSHIP EVENT "
+        : " REGULAR SEASON EVENT ";
+    }
+  }
+
+  const chipStat=Array.from(eventCard.querySelectorAll(".event-stat"))
+    .find(stat=>(stat.querySelector("span")?.textContent||"")
+      .toLowerCase().includes("starting chips"));
+
+  if(chipStat) {
+    const value=chipStat.querySelector("strong");
+    const label=chipStat.querySelector("span");
+    if(value) value.textContent=jpnStartingChips(active.eventNumber);
+    if(label) label.textContent=isChampionship
+      ? "Starting chips · Championship Night"
+      : "Starting chips · regular-season event";
   }
 
   const note=eventCard.querySelector(".event-note");
