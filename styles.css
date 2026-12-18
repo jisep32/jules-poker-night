@@ -17,3 +17,20 @@
 @media(max-width:980px){.site-header{flex-wrap:wrap}.menu-toggle{display:block}.main-nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding-top:8px}.main-nav.open{display:flex}.main-nav a{padding:11px 4px;border-bottom:1px solid var(--line)}.event-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.hero{min-height:420px;padding:58px 18px}.section{padding:48px 17px}.event-grid{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:repeat(2,1fr);gap:10px}.feature-card{padding:17px}.register-panel{flex-direction:column;align-items:stretch;padding:23px}.register-panel .button{width:100%}}
 @media(max-width:380px){.brand{font-size:.9rem}.feature-grid{grid-template-columns:1fr}}
+
+
+/* Multi-page layout additions */
+.page-hero{padding:68px clamp(18px,5vw,72px) 58px;text-align:center;background:radial-gradient(ellipse at 50% 15%,rgba(8,119,209,.22),transparent 52%),linear-gradient(135deg,#08121b,#101820 62%,#07111a);border-bottom:1px solid var(--line)}
+.page-hero h1{margin:0;font-size:clamp(2.2rem,6vw,4rem);font-weight:800;letter-spacing:-.04em}
+.page-hero>p:last-child{max-width:680px;margin:16px auto 0;color:var(--muted);font-size:1.05rem}
+.content-section{max-width:1250px;margin:0 auto}
+.info-strip{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;max-width:760px;margin:28px auto 0;padding:18px 20px;border-left:3px solid var(--green);border-radius:8px;background:var(--panel)}
+.info-strip strong{font-family:Montserrat,sans-serif;color:var(--green)}.info-strip span{color:var(--muted)}
+.stats-preview{margin-top:24px}.register-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:950px;margin:0 auto}
+.register-option{padding:28px;border:1px solid rgba(8,119,209,.4);border-radius:16px;background:var(--panel)}.register-option h2{margin:8px 0}.register-option p{min-height:54px;color:var(--muted)}.option-icon{font-size:2rem;color:var(--green)}
+.form-note{max-width:850px;margin:22px auto 0;text-align:center;color:var(--muted);font-size:.9rem}
+.championship-card{max-width:850px;margin:0 auto 26px;padding:32px;text-align:center;border:1px solid rgba(145,214,56,.5);border-radius:18px;background:linear-gradient(145deg,#1b2b3a,#101c27);box-shadow:var(--shadow)}
+.championship-card>strong{display:block;color:var(--green);font:800 clamp(3rem,8vw,5rem) Montserrat,sans-serif}.championship-card h2{margin:6px 0 10px}.championship-card p:last-child{max-width:650px;margin:0 auto;color:var(--muted)}
+.archive-card{max-width:850px;margin:0 auto;padding:26px;border:1px solid rgba(8,119,209,.4);border-radius:16px;background:var(--panel)}
+.archive-year{font:800 2rem Montserrat,sans-serif;color:var(--green)}.archive-label{margin-left:12px;color:var(--muted);font-weight:700}.archive-card p{color:var(--muted)}
+@media(max-width:640px){.page-hero{padding:52px 18px 44px}.register-grid{grid-template-columns:1fr}.register-option p{min-height:0}.archive-label{display:block;margin:3px 0 0}}
