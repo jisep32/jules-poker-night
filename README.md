@@ -8,6 +8,7 @@ A mobile-first static website hosted with GitHub Pages.
 - player-stats.html — Player profiles and performance
 - schedule.html — Upcoming tournaments
 - results.html — Event finishes
+- rules.html — League format, event fees, rebuys and championship rules
 - register.html — Existing and new player registration
 - championship.html — Championship fund and qualification
 - history.html — Past-season archive
