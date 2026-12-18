@@ -1,32 +1,29 @@
-# Jules Poker Night — Phase 1 Starter
+# Jules Poker Night — Multi-page website
 
-Mobile-first static website prototype.
+A mobile-first static website hosted with GitHub Pages.
 
-## Files
-- index.html — homepage and section structure
-- styles.css — responsive dark theme
-- app.js — mobile navigation behavior
+## Pages
+- index.html — Home
+- leaderboard.html — Current season rankings
+- player-stats.html — Player profiles and performance
+- schedule.html — Upcoming tournaments
+- results.html — Event finishes
+- register.html — Existing and new player registration
+- championship.html — Championship fund and qualification
+- history.html — Past-season archive
 
-## Enable GitHub Pages
-1. Open repository Settings → Pages.
-2. Under Build and deployment, choose Deploy from a branch.
-3. Select branch main and folder / (root), then Save.
-4. Wait for GitHub Pages to publish the URL shown on that page.
+## Publishing
+GitHub Pages should deploy from branch main, folder /(root). New pages are available after deployment completes.
 
-## Next development phases
-- Google Sheets master workbook and schema
-- Google Apps Script read API for public data
-- Authenticated admin writes and validated registration
-- Live leaderboard, player stats, event schedule/results
-- Championship qualification and season archive
-- HPTM CSV import
+## Architecture
+The public pages are static HTML/CSS/JavaScript. The next phase will connect them to a private Google Sheet through a Google Apps Script web app. Never put credentials, private player contact information, or financial records in this public repository.
 
-## Current league settings displayed
+## Current tournament settings shown
 - $20 tournament buy-in
 - $10 mandatory championship contribution
 - $30 required entry total
-- 5,000 starting chips (placeholder until confirmed for this season)
+- 5,000 starting chips (confirm for the active season before publishing final rules)
 - No-Limit Hold'em
 - $20 optional rebuy, maximum two per tournament
 
-The date is intentionally shown as to be announced. Registration is not yet connected. This prototype does not yet read or write Google Sheets. Do not publish personal player contact or financial data on the public website.
+No event dates or start times are published until confirmed. Registration buttons remain inactive until the registration workflow is connected.
