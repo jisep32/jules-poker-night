@@ -204,6 +204,72 @@ function jpnRenderChampionship(data) {
       ? "Live total from imported tournament records"+(updated?" · Updated "+updated:"")
       : "No completed tournament imports have been recorded yet.";
   }
+
+  const qualification=data.championshipQualifiers||{};
+  const qualifiers=qualification.qualified||[];
+  const standings=qualification.standings||[];
+  const count=document.getElementById("qualifiedCount");
+  const status=document.getElementById("qualificationStatus");
+  const table=document.getElementById("qualificationTable");
+  const review=document.getElementById("qualificationReview");
+
+  if(count) count.textContent=qualifiers.length+" / "+(qualification.availableSeats||9);
+  if(status) {
+    status.textContent=qualification.reviewRequired
+      ? "Some standings need review before the final qualifying positions can be confirmed."
+      : "Top 9 eligible players qualify after playing at least 5 of the 8 regular-season events.";
+  }
+  if(review) {
+    review.textContent=qualification.reviewRequired
+      ? "A tie at the qualification cutoff or unresolved scoring item requires organizer review."
+      : "";
+    review.hidden=!qualification.reviewRequired;
+  }
+  if(table) {
+    table.replaceChildren();
+    if(qualifiers.length) {
+      table.appendChild(jpnEl("h3","qualification-subheading","Current Championship Qualifiers"));
+      table.appendChild(jpnTable(
+        ["Rank","Player","Events Played","Season Points"],
+        qualifiers.map(p=>[
+          p.rank,
+          p.playerName,
+          p.eventsPlayed,
+          p.seasonPoints===null ? "Review pending" : Number(p.seasonPoints).toFixed(2)
+        ])
+      ));
+    } else {
+      const empty=jpnEl("div","empty-state");
+      empty.appendChild(jpnEl("span","","♛"));
+      empty.appendChild(jpnEl("h3","","Qualifiers will appear here"));
+      empty.appendChild(jpnEl("p","","Players become eligible after participating in at least five regular-season events. The top nine eligible players will be displayed here."));
+      table.appendChild(empty);
+    }
+
+    if(standings.length) {
+      table.appendChild(jpnEl("h3","qualification-subheading","Qualification Standings"));
+      table.appendChild(jpnTable(
+        ["Rank","Player","Events Played","Season Points","Status"],
+        standings.map(p=>[
+          p.rank || "—",
+          p.playerName,
+          p.eventsPlayed,
+          p.seasonPoints===null ? "Review pending" : Number(p.seasonPoints).toFixed(2),
+          p.status
+        ])
+      ));
+    }
+  }
+
+  const championshipEvent=(data.events||[]).find(e=>
+    String(e.eventNumber||"").toLowerCase()==="championship"
+  );
+  const championshipDate=document.getElementById("championshipDate");
+  if(championshipDate) {
+    championshipDate.textContent=championshipEvent
+      ? jpnDate(championshipEvent.date)
+      : "Date to be announced";
+  }
 }
 
 function jpnRenderHome(data) {
