@@ -103,3 +103,16 @@
 .registration-submit{width:100%;border:0}
 .privacy-note{max-width:680px;margin:18px auto 0;text-align:center;color:var(--muted);font-size:.83rem}
 @media(max-width:640px){.form-row{grid-template-columns:1fr}.registration-card{padding:21px}.registration-heading{text-align:left}}
+
+
+/* Public spreadsheet data tables */
+.public-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.public-data-table{width:100%;border-collapse:collapse;min-width:650px;text-align:left}
+.public-data-table th{padding:14px 15px;background:#0a131c;color:var(--green);font:800 .76rem Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.public-data-table td{padding:13px 15px;border-top:1px solid var(--line);color:#edf2f7;font-size:.92rem}
+.public-data-table tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+.public-data-table tbody tr:hover{background:rgba(8,119,209,.10)}
+.public-results-list{display:grid;gap:26px}
+.public-event-results h3{margin:0 0 12px;color:var(--green);font-size:1.25rem}
+.api-status{color:var(--muted);font-size:.82rem;text-align:center;margin-top:12px}
+@media(max-width:640px){.public-data-table th,.public-data-table td{padding:11px 12px}.public-data-table{min-width:590px}}
