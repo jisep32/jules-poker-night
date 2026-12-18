@@ -116,3 +116,16 @@
 .public-event-results h3{margin:0 0 12px;color:var(--green);font-size:1.25rem}
 .api-status{color:var(--muted);font-size:.82rem;text-align:center;margin-top:12px}
 @media(max-width:640px){.public-data-table th,.public-data-table td{padding:11px 12px}.public-data-table{min-width:590px}}
+
+
+/* Championship qualification standings */
+.qualification-section{padding-top:42px}
+.qualification-summary{max-width:900px;margin:0 auto 26px;padding:24px;border:1px solid rgba(145,214,56,.45);border-radius:14px;background:linear-gradient(135deg,#1b2b3a,#101c27);text-align:center}
+.qualification-summary>div{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.qualification-count{color:var(--green);font:800 clamp(2rem,6vw,3rem) Montserrat,sans-serif}
+.qualification-summary strong{font:700 1rem Montserrat,sans-serif}
+.qualification-summary p{margin:9px 0 0;color:var(--muted)}
+.qualification-date{font-weight:700;color:#fff!important}
+.qualification-review{color:#ffd166!important;font-weight:700}
+.qualification-table{display:grid;gap:24px}
+.qualification-subheading{max-width:1000px;width:100%;margin:0 auto -12px;color:var(--green);font-size:1.2rem}
