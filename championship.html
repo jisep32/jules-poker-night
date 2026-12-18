@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101820"><meta name="description" content="Jules Poker Night championship information, qualification and prize fund.">
+<meta name="theme-color" content="#101820"><meta name="description" content="Jules Poker Night championship prize pool, qualification and final-table information.">
 <title>Championship | Jules Poker Night</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -10,7 +10,40 @@
 <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
 <nav class="main-nav" id="mainNav" aria-label="Main navigation"><a href="index.html">Home</a><a href="leaderboard.html">Leaderboard</a><a href="player-stats.html">Player Stats</a><a href="schedule.html">Schedule</a><a href="results.html">Results</a><a href="rules.html">League Rules</a><a href="register.html">Register</a><a href="championship.html" class="active" aria-current="page">Championship</a><a href="history.html">History / Archive</a></nav>
 </header><main>
-<section class="page-hero"><p class="eyebrow">THE BIG GAME</p><h1>Championship</h1><p>The season-long race toward the Jules Poker Night championship.</p></section>
-<section class="section content-section"><div class="championship-card"><p class="eyebrow">CHAMPIONSHIP FUND</p><strong>$10</strong><h2>Mandatory contribution per regular-season player entry</h2><p>Each regular-season player's required entry includes a $10 contribution to the championship fund. The total fund will be tracked as contributions are recorded.</p></div>
-<div class="empty-state"><span>♛</span><h3>Season qualification details coming soon</h3><p>Final-table eligibility, championship starting stacks, format and payout details will be published once the season rules are finalized.</p></div></section>
+<section class="page-hero"><p class="eyebrow">THE BIG GAME</p><h1>Championship</h1><p>Follow the championship prize pool as the season progresses.</p></section>
+
+<section class="section content-section pool-section">
+<div class="pool-panel">
+  <p class="eyebrow">SEASON PRIZE POOL</p>
+  <h2>Championship Prize Pool</h2>
+  <strong class="pool-total" id="poolTotal">—</strong>
+  <p class="pool-status" id="poolStatus">Live total will appear when the league spreadsheet is connected.</p>
+  <div class="pool-breakdown">
+    <div class="pool-line"><span>Mandatory player contributions</span><strong id="contributionTotal">—</strong></div>
+    <div class="pool-line"><span>Rebuy contributions</span><strong id="rebuyTotal">—</strong></div>
+    <div class="pool-line"><span>Adjustments / carryover</span><strong id="adjustmentTotal">—</strong></div>
+  </div>
+  <p class="pool-footnote">The tracker will update from recorded entries and rebuys. It will show the current season's accumulated total, not an estimated payout.</p>
+</div>
+</section>
+
+<section class="section content-section pool-section">
+<div class="section-heading"><p class="eyebrow">HOW THE FUND GROWS</p><h2>Prize Pool Contributions</h2></div>
+<div class="fee-grid">
+  <article class="fee-card"><span class="fee-label">PER PLAYER ENTRY</span><strong>$10</strong><p>Mandatory championship contribution included in each regular-season entry.</p></article>
+  <article class="fee-card"><span class="fee-label">PER REBUY</span><strong>$20</strong><p>Optional rebuy. Maximum two per player per regular-season tournament.</p></article>
+  <article class="fee-card"><span class="fee-label">REQUIRED ENTRY</span><strong>$30</strong><p>$20 tournament buy-in plus the mandatory $10 championship contribution.</p></article>
+</div>
+<div class="info-strip"><strong>Transparent tracking</strong><span>Google Sheets will record each event's paid entries and rebuy count, then calculate the pool total automatically.</span></div>
+</section>
+
+<section class="section content-section">
+<div class="section-heading"><p class="eyebrow">EARNING A SEAT</p><h2>Championship Qualification</h2></div>
+<div class="empty-state"><span>♛</span><h3>Season qualification details coming soon</h3><p>Eligibility, number of seats and the final-table format will be shown here once the season rules are confirmed.</p></div>
+</section>
+
+<section class="section content-section">
+<div class="section-heading"><p class="eyebrow">FINAL TABLE</p><h2>Championship Payouts</h2></div>
+<div class="empty-state"><span>🏆</span><h3>Final prize distribution will be announced</h3><p>The final payout amounts will be calculated from the verified prize pool and published before the championship event.</p></div>
+</section>
 </main><footer class="site-footer"><div class="footer-brand"><span class="brand-mark">♠</span> JULES POKER NIGHT</div><p>Good friends. Great poker. Friendly competition.</p><small>© <span id="year"></span> Jules Poker Night</small></footer><script src="app.js"></script></body></html>
