@@ -87,11 +87,15 @@ function jpnShowUnavailable(message) {
 }
 
 function jpnRenderLeaderboard(data) {
+  const placeholder=document.getElementById("leaderboardPlaceholder");
+  if(!placeholder) return;
+
   const results=data.leaderboard||[];
   if(!results.length) {
-    jpnSetEmptyMessage(".content-section .empty-state","No standings yet","Tournament standings will appear after the first HPTM results are imported.");
+    jpnSetEmptyMessage("#leaderboardPlaceholder","No standings yet","Tournament standings will appear after the first HPTM results are imported.");
     return;
   }
+
   const rows=results.map((p,index)=>[
     index+1,
     p.playerName,
@@ -101,19 +105,23 @@ function jpnRenderLeaderboard(data) {
     Number(p.averageFinish||0).toFixed(1),
     p.pointsComplete ? Number(p.totalPoints||0).toFixed(2) : "Review pending"
   ]);
-  const content=jpnTable(
+
+  jpnReplaceEmpty("#leaderboardPlaceholder",jpnTable(
     ["Rank","Player","Events","Wins","Top 3","Avg. Finish","Season Points"],
     rows
-  );
-  jpnReplaceEmpty(".content-section .empty-state",content);
+  ));
 }
 
 function jpnRenderPlayerStats(data) {
+  const placeholder=document.getElementById("playerStatsPlaceholder");
+  if(!placeholder) return;
+
   const players=data.playerStats||[];
   if(!players.length) {
-    jpnSetEmptyMessage(".content-section .empty-state","Player statistics are not available yet","Player profiles will populate after tournament results are imported.");
+    jpnSetEmptyMessage("#playerStatsPlaceholder","Player statistics are not available yet","Player profiles will populate after tournament results are imported.");
     return;
   }
+
   const rows=players.map(p=>[
     p.playerName,
     p.eventsPlayed,
@@ -124,21 +132,23 @@ function jpnRenderPlayerStats(data) {
     jpnMoney(p.totalPayout),
     p.pointsComplete ? Number(p.totalPoints||0).toFixed(2) : "Review pending"
   ]);
-  jpnReplaceEmpty(
-    ".content-section .empty-state",
-    jpnTable(
-      ["Player","Events","Wins","Top 3","Avg. Finish","Best Finish","Payouts","Points"],
-      rows
-    )
-  );
+
+  jpnReplaceEmpty("#playerStatsPlaceholder",jpnTable(
+    ["Player","Events","Wins","Top 3","Avg. Finish","Best Finish","Payouts","Points"],
+    rows
+  ));
 }
 
 function jpnRenderResults(data) {
+  const placeholder=document.getElementById("resultsPlaceholder");
+  if(!placeholder) return;
+
   const results=data.results||[];
   if(!results.length) {
-    jpnSetEmptyMessage(".content-section .empty-state","No results posted yet","Completed tournament finishes will appear here after an HPTM CSV is imported.");
+    jpnSetEmptyMessage("#resultsPlaceholder","No results posted yet","Completed tournament finishes will appear here after an HPTM CSV is imported.");
     return;
   }
+
   const groups=new Map();
   results.forEach(row=>{
     if(!groups.has(row.eventNumber)) groups.set(row.eventNumber,[]);
@@ -161,15 +171,20 @@ function jpnRenderResults(data) {
     ));
     container.appendChild(section);
   });
-  jpnReplaceEmpty(".content-section .empty-state",container);
+
+  jpnReplaceEmpty("#resultsPlaceholder",container);
 }
 
 function jpnRenderSchedule(data) {
+  const placeholder=document.getElementById("schedulePlaceholder");
+  if(!placeholder) return;
+
   const events=(data.events||[]).filter(e=>
     !String(e.eventNumber||"").toUpperCase().startsWith("TEST")
   );
+
   if(!events.length) {
-    jpnSetEmptyMessage(".content-section .empty-state","No events listed yet","Upcoming tournaments will appear here when they are added to the Events tab.");
+    jpnSetEmptyMessage("#schedulePlaceholder","No events listed yet","Upcoming tournaments will appear here when they are added to the Events tab.");
     return;
   }
 
@@ -182,7 +197,8 @@ function jpnRenderSchedule(data) {
       e.registrationMessage || "Details to be announced"
     ])
   );
-  jpnReplaceEmpty(".content-section .empty-state",content);
+
+  jpnReplaceEmpty("#schedulePlaceholder",content);
 }
 
 function jpnRenderChampionship(data) {
