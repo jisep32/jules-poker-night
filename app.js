@@ -213,16 +213,30 @@ function jpnRenderChampionship(data) {
   const adjustmentTotal=document.getElementById("adjustmentTotal");
   const poolStatus=document.getElementById("poolStatus");
 
-  if(poolTotal) poolTotal.textContent=jpnMoney(fund.totalAdded);
+  const braceletCost=Number(fund.braceletCost===undefined?40:fund.braceletCost);
+  const grossContributions=Number(fund.totalAdded||0);
+  const netPrizePool=Number(
+    fund.netPrizePool===undefined
+      ? Math.max(0,grossContributions-braceletCost)
+      : fund.netPrizePool
+  );
+
+  if(poolTotal) poolTotal.textContent=jpnMoney(netPrizePool);
   if(contributionTotal) contributionTotal.textContent=jpnMoney(fund.entryContributions);
   if(rebuyTotal) rebuyTotal.textContent=jpnMoney(fund.rebuyContributions);
-  if(adjustmentTotal) adjustmentTotal.textContent="Not tracked";
+  if(adjustmentTotal) adjustmentTotal.textContent="−"+jpnMoney(braceletCost);
   if(poolStatus) {
     const updated=data.updatedAt ? new Date(data.updatedAt).toLocaleString() : "";
     const hasImports=(data.championshipFund&&data.championshipFund.events||[]).length>0;
-    poolStatus.textContent=hasImports
-      ? "Live total from imported tournament records"+(updated?" · Updated "+updated:"")
-      : "No completed tournament imports have been recorded yet.";
+    const remainingBraceletCost=Math.max(0,braceletCost-grossContributions);
+    poolStatus.textContent=
+      (hasImports
+        ? "Net prize pool after the $40 championship bracelet deduction"
+        : "No completed tournament imports have been recorded yet.")+
+      (remainingBraceletCost>0
+        ? " · $"+remainingBraceletCost.toFixed(2)+" of the bracelet cost remains to be covered"
+        : "")+
+      (updated?" · Updated "+updated:"");
   }
 
   const qualification=data.championshipQualifiers||{};
