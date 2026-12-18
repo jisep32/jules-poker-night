@@ -17,9 +17,9 @@
 <section class="section content-section registration-section">
 <div class="registration-card">
   <div class="registration-heading">
-    <p class="eyebrow">EVENT #1</p>
-    <h2>Event #1 Registration</h2>
-    <p>Use the button below to register for the first Jules Poker Night event.</p>
+    <p class="eyebrow" id="registerEventEyebrow">EVENT #1</p>
+    <h2 id="registerHeading">Event #1 Registration</h2>
+    <p id="registerDescription">Use the button below to register for the currently open Jules Poker Night event.</p>
   </div>
   <div class="registration-fee-summary">
     <div><span>Required entry</span><strong>$30</strong></div>
@@ -27,11 +27,12 @@
     <p class="rebuy-note">$20 optional rebuy · maximum 2 per tournament. All rebuy revenue goes to the championship prize pool.</p>
   </div>
   <div style="text-align:center;margin-top:24px">
-    <a class="button button-primary registration-submit" href="https://forms.gle/TeUvuCAAeWu2KjwQA" target="_blank" rel="noopener noreferrer">Register for Event #1</a>
+    <a class="button button-primary registration-submit" id="registerButton" href="https://forms.gle/TeUvuCAAeWu2KjwQA" target="_blank" rel="noopener noreferrer">Register for Event #1</a>
   </div>
-  <p class="privacy-note">Registration is subject to approval. Player contact details are collected through Google Forms and are not displayed on this public website.</p>
+  <p class="privacy-note">Submitting the form confirms your seat. Only approved players who have not already registered for the open event can select their name. Contact details are not displayed on this website.</p>
+  <p class="api-status" id="registrationStatus">Connecting to live registration status…</p>
 </div>
-<p class="form-note">This is the official Event #1 registration link. The same Google Form can be reused for future events by updating its event details and approved-player dropdown.</p>
+<p class="form-note">The same official Google Form is reused for each event. The registration button and event details update from the league schedule.</p>
 </section>
 </main>
 <footer class="site-footer"><div class="footer-brand"><span class="brand-mark">♠</span> JULES POKER NIGHT</div><p>Good friends. Great poker. Friendly competition.</p><small>© <span id="year"></span> Jules Poker Night</small></footer>
