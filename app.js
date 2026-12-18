@@ -304,6 +304,47 @@ function jpnRenderChampionship(data) {
     }
   }
 
+  // Separate Championship Night results (never part of regular-season stats).
+  const finalResults=data.championshipResults||[];
+  const finalContainer=document.getElementById("championshipResultsTable");
+  const winnerPanel=document.getElementById("championWinnerPanel");
+
+  if(finalContainer) {
+    finalContainer.replaceChildren();
+
+    if(finalResults.length) {
+      const sortedFinals=finalResults.slice().sort((a,b)=>a.finish-b.finish);
+      const winner=sortedFinals.find(row=>Number(row.finish)===1);
+
+      if(winnerPanel) {
+        winnerPanel.hidden=!winner;
+        if(winner) {
+          const winnerName=document.getElementById("championWinnerName");
+          const winnerPayout=document.getElementById("championWinnerPayout");
+          if(winnerName) winnerName.textContent=winner.playerName;
+          if(winnerPayout) winnerPayout.textContent=jpnMoney(winner.payout);
+        }
+      }
+
+      finalContainer.appendChild(jpnTable(
+        ["Finish","Player","Payout","Bust Level"],
+        sortedFinals.map(row=>[
+          row.finish,
+          row.playerName,
+          jpnMoney(row.payout),
+          row.bustLevel || "—"
+        ])
+      ));
+    } else {
+      if(winnerPanel) winnerPanel.hidden=true;
+      const empty=jpnEl("div","empty-state");
+      empty.appendChild(jpnEl("span","","🏆"));
+      empty.appendChild(jpnEl("h3","","Championship results will appear here"));
+      empty.appendChild(jpnEl("p","","After Championship Night, the final HPTM CSV will publish the champion, finishing positions and payouts here."));
+      finalContainer.appendChild(empty);
+    }
+  }
+
   const championshipEvent=(data.events||[]).find(e=>
     String(e.eventNumber||"").toLowerCase()==="championship"
   );
