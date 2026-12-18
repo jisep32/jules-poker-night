@@ -69,6 +69,15 @@ function jpnReplaceEmpty(selector, content) {
   empty.replaceWith(content);
 }
 
+function jpnSetEmptyMessage(selector, title, description) {
+  const empty=document.querySelector(selector);
+  if(!empty) return;
+  const heading=empty.querySelector("h3");
+  const paragraph=empty.querySelector("p");
+  if(heading) heading.textContent=title;
+  if(paragraph) paragraph.textContent=description;
+}
+
 function jpnShowUnavailable(message) {
   document.querySelectorAll(".api-status").forEach(node=>{
     node.textContent=message;
@@ -79,7 +88,10 @@ function jpnShowUnavailable(message) {
 
 function jpnRenderLeaderboard(data) {
   const results=data.leaderboard||[];
-  if(!results.length) return;
+  if(!results.length) {
+    jpnSetEmptyMessage(".content-section .empty-state","No standings yet","Tournament standings will appear after the first HPTM results are imported.");
+    return;
+  }
   const rows=results.map((p,index)=>[
     index+1,
     p.playerName,
@@ -98,7 +110,10 @@ function jpnRenderLeaderboard(data) {
 
 function jpnRenderPlayerStats(data) {
   const players=data.playerStats||[];
-  if(!players.length) return;
+  if(!players.length) {
+    jpnSetEmptyMessage(".content-section .empty-state","Player statistics are not available yet","Player profiles will populate after tournament results are imported.");
+    return;
+  }
   const rows=players.map(p=>[
     p.playerName,
     p.eventsPlayed,
@@ -120,7 +135,10 @@ function jpnRenderPlayerStats(data) {
 
 function jpnRenderResults(data) {
   const results=data.results||[];
-  if(!results.length) return;
+  if(!results.length) {
+    jpnSetEmptyMessage(".content-section .empty-state","No results posted yet","Completed tournament finishes will appear here after an HPTM CSV is imported.");
+    return;
+  }
   const groups=new Map();
   results.forEach(row=>{
     if(!groups.has(row.eventNumber)) groups.set(row.eventNumber,[]);
@@ -150,7 +168,10 @@ function jpnRenderSchedule(data) {
   const events=(data.events||[]).filter(e=>
     !String(e.eventNumber||"").toUpperCase().startsWith("TEST")
   );
-  if(!events.length) return;
+  if(!events.length) {
+    jpnSetEmptyMessage(".content-section .empty-state","No events listed yet","Upcoming tournaments will appear here when they are added to the Events tab.");
+    return;
+  }
 
   const content=jpnTable(
     ["Event","Date","Registration","Details"],
@@ -178,7 +199,10 @@ function jpnRenderChampionship(data) {
   if(adjustmentTotal) adjustmentTotal.textContent="Not tracked";
   if(poolStatus) {
     const updated=data.updatedAt ? new Date(data.updatedAt).toLocaleString() : "";
-    poolStatus.textContent="Live total from imported tournament records"+(updated?" · Updated "+updated:"");
+    const hasImports=(data.championshipFund&&data.championshipFund.events||[]).length>0;
+    poolStatus.textContent=hasImports
+      ? "Live total from imported tournament records"+(updated?" · Updated "+updated:"")
+      : "No completed tournament imports have been recorded yet.";
   }
 }
 
