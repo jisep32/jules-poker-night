@@ -129,3 +129,11 @@
 .qualification-review{color:#ffd166!important;font-weight:700}
 .qualification-table{display:grid;gap:24px}
 .qualification-subheading{max-width:1000px;width:100%;margin:0 auto -12px;color:var(--green);font-size:1.2rem}
+
+
+/* Public Championship final results */
+.championship-results-section{padding-top:42px}
+.champion-winner-panel{max-width:850px;margin:0 auto 26px;padding:28px;text-align:center;border:1px solid rgba(145,214,56,.65);border-radius:18px;background:radial-gradient(ellipse at 50% 0%,rgba(145,214,56,.14),transparent 65%),linear-gradient(145deg,#1b2b3a,#101c27);box-shadow:var(--shadow)}
+.champion-winner-panel[hidden]{display:none!important}
+.champion-winner-panel h3{margin:8px 0;color:#fff;font:800 clamp(1.8rem,5vw,2.8rem) Montserrat,sans-serif}
+.champion-winner-panel strong{display:block;color:var(--green);font:800 clamp(1.7rem,4vw,2.4rem) Montserrat,sans-serif}
