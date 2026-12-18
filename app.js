@@ -1,4 +1,272 @@
-const menuToggle=document.getElementById("menuToggle");const mainNav=document.getElementById("mainNav");
-if(menuToggle&&mainNav){menuToggle.addEventListener("click",()=>{const open=mainNav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");menuToggle.textContent=open?"✕":"☰";});
-mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Open navigation");menuToggle.textContent="☰";}));}
-const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
+const menuToggle=document.getElementById("menuToggle");
+const mainNav=document.getElementById("mainNav");
+
+if(menuToggle&&mainNav){
+  menuToggle.addEventListener("click",()=>{
+    const open=mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded",String(open));
+    menuToggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+    menuToggle.textContent=open?"✕":"☰";
+  });
+  mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded","false");
+    menuToggle.setAttribute("aria-label","Open navigation");
+    menuToggle.textContent="☰";
+  }));
+}
+
+const year=document.getElementById("year");
+if(year) year.textContent=new Date().getFullYear();
+
+/* Public read-only Jules Poker Night spreadsheet connection. */
+const JPN_API_URL = "https://script.google.com/macros/s/AKfycbwH9-qLNmFiut5FS8Em-nZ6srRZyYH370ZJt41_ypkIjP1BeGjWtfD7qs0egER8DcLgWg/exec";
+
+function jpnEl(tag, className, text) {
+  const node=document.createElement(tag);
+  if(className) node.className=className;
+  if(text!==undefined && text!==null) node.textContent=String(text);
+  return node;
+}
+
+function jpnMoney(value) {
+  return Number(value||0).toLocaleString("en-US",{
+    style:"currency",currency:"USD",maximumFractionDigits:2
+  });
+}
+
+function jpnDate(value) {
+  if(!value) return "Date to be announced";
+  const parsed=new Date(value);
+  if(Number.isNaN(parsed.getTime())) return value;
+  return parsed.toLocaleDateString("en-US",{
+    month:"long",day:"numeric",year:"numeric"
+  });
+}
+
+function jpnTable(headers, rows, className="public-data-table") {
+  const wrap=jpnEl("div","public-table-wrap");
+  const table=jpnEl("table",className);
+  const thead=jpnEl("thead");
+  const headerRow=jpnEl("tr");
+  headers.forEach(label=>headerRow.appendChild(jpnEl("th","",label)));
+  thead.appendChild(headerRow);
+  table.appendChild(thead);
+  const tbody=jpnEl("tbody");
+  rows.forEach(row=>{
+    const tr=jpnEl("tr");
+    row.forEach(value=>tr.appendChild(jpnEl("td","",value===null||value===undefined?"—":value)));
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  wrap.appendChild(table);
+  return wrap;
+}
+
+function jpnReplaceEmpty(selector, content) {
+  const empty=document.querySelector(selector);
+  if(!empty) return;
+  empty.replaceWith(content);
+}
+
+function jpnShowUnavailable(message) {
+  document.querySelectorAll(".api-status").forEach(node=>{
+    node.textContent=message;
+  });
+  const poolStatus=document.getElementById("poolStatus");
+  if(poolStatus) poolStatus.textContent=message;
+}
+
+function jpnRenderLeaderboard(data) {
+  const results=data.leaderboard||[];
+  if(!results.length) return;
+  const rows=results.map((p,index)=>[
+    index+1,
+    p.playerName,
+    p.eventsPlayed,
+    p.wins,
+    p.topThree,
+    Number(p.averageFinish||0).toFixed(1),
+    p.pointsComplete ? Number(p.totalPoints||0).toFixed(2) : "Review pending"
+  ]);
+  const content=jpnTable(
+    ["Rank","Player","Events","Wins","Top 3","Avg. Finish","Season Points"],
+    rows
+  );
+  jpnReplaceEmpty(".content-section .empty-state",content);
+}
+
+function jpnRenderPlayerStats(data) {
+  const players=data.playerStats||[];
+  if(!players.length) return;
+  const rows=players.map(p=>[
+    p.playerName,
+    p.eventsPlayed,
+    p.wins,
+    p.topThree,
+    Number(p.averageFinish||0).toFixed(1),
+    p.bestFinish,
+    jpnMoney(p.totalPayout),
+    p.pointsComplete ? Number(p.totalPoints||0).toFixed(2) : "Review pending"
+  ]);
+  jpnReplaceEmpty(
+    ".content-section .empty-state",
+    jpnTable(
+      ["Player","Events","Wins","Top 3","Avg. Finish","Best Finish","Payouts","Points"],
+      rows
+    )
+  );
+}
+
+function jpnRenderResults(data) {
+  const results=data.results||[];
+  if(!results.length) return;
+  const groups=new Map();
+  results.forEach(row=>{
+    if(!groups.has(row.eventNumber)) groups.set(row.eventNumber,[]);
+    groups.get(row.eventNumber).push(row);
+  });
+
+  const container=jpnEl("div","public-results-list");
+  Array.from(groups.entries()).forEach(([event,players])=>{
+    players.sort((a,b)=>a.finish-b.finish);
+    const section=jpnEl("section","public-event-results");
+    section.appendChild(jpnEl("h3","",event));
+    section.appendChild(jpnTable(
+      ["Finish","Player","Payout","Bust Level"],
+      players.map(p=>[
+        p.finish,
+        p.playerName,
+        jpnMoney(p.payout),
+        p.bustLevel || "—"
+      ])
+    ));
+    container.appendChild(section);
+  });
+  jpnReplaceEmpty(".content-section .empty-state",container);
+}
+
+function jpnRenderSchedule(data) {
+  const events=(data.events||[]).filter(e=>
+    !String(e.eventNumber||"").toUpperCase().startsWith("TEST")
+  );
+  if(!events.length) return;
+
+  const content=jpnTable(
+    ["Event","Date","Registration","Details"],
+    events.map(e=>[
+      e.eventNumber,
+      jpnDate(e.date),
+      e.status || "Not set",
+      e.registrationMessage || "Details to be announced"
+    ])
+  );
+  jpnReplaceEmpty(".content-section .empty-state",content);
+}
+
+function jpnRenderChampionship(data) {
+  const fund=(data.championshipFund&&data.championshipFund.summary)||{};
+  const poolTotal=document.getElementById("poolTotal");
+  const contributionTotal=document.getElementById("contributionTotal");
+  const rebuyTotal=document.getElementById("rebuyTotal");
+  const adjustmentTotal=document.getElementById("adjustmentTotal");
+  const poolStatus=document.getElementById("poolStatus");
+
+  if(poolTotal) poolTotal.textContent=jpnMoney(fund.totalAdded);
+  if(contributionTotal) contributionTotal.textContent=jpnMoney(fund.entryContributions);
+  if(rebuyTotal) rebuyTotal.textContent=jpnMoney(fund.rebuyContributions);
+  if(adjustmentTotal) adjustmentTotal.textContent="Not tracked";
+  if(poolStatus) {
+    const updated=data.updatedAt ? new Date(data.updatedAt).toLocaleString() : "";
+    poolStatus.textContent="Live total from imported tournament records"+(updated?" · Updated "+updated:"");
+  }
+}
+
+function jpnRenderHome(data) {
+  const active=data.activeEvent;
+  const eventCard=document.querySelector(".upcoming-section .event-card");
+  if(!eventCard || !active) return;
+
+  const dateNode=eventCard.querySelector(".event-date");
+  if(dateNode) dateNode.textContent=jpnDate(active.date).toUpperCase();
+
+  const topline=eventCard.querySelector(".event-topline");
+  if(topline) {
+    const label=topline.childNodes;
+    if(label.length>1) label[1].textContent=" "+active.eventNumber.toUpperCase()+" ";
+  }
+
+  const note=eventCard.querySelector(".event-note");
+  if(note && active.registrationMessage) note.textContent=active.registrationMessage;
+  const button=eventCard.querySelector("a.button");
+  if(button) button.textContent="Register for "+active.eventNumber;
+}
+
+function jpnRenderRegistration(data) {
+  const active=data.activeEvent;
+  const heading=document.getElementById("registerHeading");
+  const eyebrow=document.getElementById("registerEventEyebrow");
+  const description=document.getElementById("registerDescription");
+  const button=document.getElementById("registerButton");
+  const status=document.getElementById("registrationStatus");
+
+  if(!heading || !button) return;
+
+  if(!active) {
+    if(eyebrow) eyebrow.textContent="REGISTRATION CLOSED";
+    heading.textContent="Registration is currently closed";
+    if(description) description.textContent="Please check back when the next event opens.";
+    button.removeAttribute("href");
+    button.classList.add("button-disabled");
+    button.setAttribute("aria-disabled","true");
+    button.textContent="Registration closed";
+    if(status) status.textContent="There is no event currently open for registration.";
+    return;
+  }
+
+  if(eyebrow) eyebrow.textContent=active.eventNumber.toUpperCase();
+  heading.textContent=active.eventNumber+" Registration";
+  if(description) description.textContent=active.registrationMessage ||
+    "Use the button below to register for "+active.eventNumber+".";
+  button.textContent="Register for "+active.eventNumber;
+  if(status) status.textContent="Only approved players who have not yet registered for this event will appear in the registration form.";
+}
+
+function jpnReceiveData(data) {
+  if(!data || data.ok!==true) {
+    jpnShowUnavailable("League data is temporarily unavailable.");
+    return;
+  }
+
+  window.JPN_PUBLIC_DATA=data;
+  jpnRenderLeaderboard(data);
+  jpnRenderPlayerStats(data);
+  jpnRenderResults(data);
+  jpnRenderSchedule(data);
+  jpnRenderChampionship(data);
+  jpnRenderHome(data);
+  jpnRenderRegistration(data);
+  document.querySelectorAll(".api-status").forEach(node=>{
+    node.textContent="Live league data connected.";
+  });
+}
+
+window.jpnReceiveData=jpnReceiveData;
+
+(function loadJpnPublicData() {
+  const script=document.createElement("script");
+  const separator=JPN_API_URL.includes("?")?"&":"?";
+  script.src=JPN_API_URL+separator+
+    "callback=jpnReceiveData&_="+Date.now();
+  script.async=true;
+  script.onerror=()=>{
+    jpnShowUnavailable("Live league data could not be loaded. Please try refreshing.");
+  };
+  document.head.appendChild(script);
+
+  window.setTimeout(()=>{
+    if(!window.JPN_PUBLIC_DATA) {
+      jpnShowUnavailable("Connecting to live league data… If this message remains, the Apps Script deployment may need updating.");
+    }
+  },10000);
+})();
