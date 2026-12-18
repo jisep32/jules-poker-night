@@ -176,19 +176,23 @@ function jpnRenderResults(data) {
 }
 
 function jpnRenderSchedule(data) {
-  const placeholder=document.getElementById("schedulePlaceholder");
-  if(!placeholder) return;
+  const container=document.getElementById("scheduleTable");
+  if(!container) return;
 
   const events=(data.events||[]).filter(e=>
     !String(e.eventNumber||"").toUpperCase().startsWith("TEST")
   );
 
   if(!events.length) {
-    jpnSetEmptyMessage("#schedulePlaceholder","No events listed yet","Upcoming tournaments will appear here when they are added to the Events tab.");
+    const empty=jpnEl("div","empty-state");
+    empty.appendChild(jpnEl("span","","📅"));
+    empty.appendChild(jpnEl("h3","","No events listed yet"));
+    empty.appendChild(jpnEl("p","","Upcoming tournaments will appear here when they are added to the Events tab."));
+    container.replaceChildren(empty);
     return;
   }
 
-  const content=jpnTable(
+  const table=jpnTable(
     ["Event","Date","Registration","Details"],
     events.map(e=>[
       e.eventNumber,
@@ -198,7 +202,7 @@ function jpnRenderSchedule(data) {
     ])
   );
 
-  jpnReplaceEmpty("#schedulePlaceholder",content);
+  container.replaceChildren(table);
 }
 
 function jpnRenderChampionship(data) {
